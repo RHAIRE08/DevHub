@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- REUSED NAV BAR (Same as Index) -->
+    <nav id="navbar">
+        <div class="logo">DevPortfolio</div>
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li> <!-- Updated Link -->
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- PROJECT HERO -->
+    <header class="project-hero">
+        <div class="hero-container">
+            <h1>E-Commerce Dashboard</h1>
+            <p>A real-time sales tracking application</p>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="project-wrapper">
+        <div class="project-layout">
+            
+            <!-- LEFT COLUMN: The Story -->
+            <article>
+                <h3>The Challenge</h3>
+                <p>The client needed a high-performance dashboard to track sales in real-time. The existing solution was slow, difficult to use on mobile devices, and lacked critical data visualization features needed for executive decision making.</p>
+                
+                <h3>The Solution</h3>
+                <p>I built a Single Page Application (SPA) using React. I optimized the data fetching layer to reduce load times by 40%. I also implemented a dark mode toggle and ensured full accessibility compliance (WCAG 2.1).</p>
+                
+                <h3>Key Features</h3>
+                <ul class="feature-list">
+                    <li>Real-time data visualization using D3.js</li>
+                    <li>Role-based authentication & authorization</li>
+                    <li>Automated PDF reporting system</li>
+                    <li>Responsive design for mobile & tablet</li>
+                </ul>
+            </article>
+
+            <!-- RIGHT COLUMN: The Sidebar -->
+            <aside class="project-sidebar">
+                <div class="sidebar-block">
+                    <h4>Tech Stack</h4>
+                    <div class="tech-tags">
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>MongoDB</span>
+                        <span>AWS</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-block">
+                    <h4>Role & Date</h4>
+                    <p><strong>Role:</strong> Frontend Lead</p>
+                    <p><strong>Date:</strong> Jan 2025</p>
+                </div>
+
+                <div class="sidebar-block">
+                    <a href="#" class="btn" style="width: 100%; text-align: center; margin-bottom: 10px;">View Live Demo</a>
+                    <a href="#" class="btn" style="width: 100%; text-align: center; background: #333;">View Code</a>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- REUSED FOOTER (Same as Index) -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 [Your Name]. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">GitHub</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

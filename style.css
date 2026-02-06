@@ -1,0 +1,470 @@
+/***** GLOBAL RESET AND BOX SIZING *****/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/***** GLOBAL HTML DEFAULTS *****/
+html {
+    scroll-behavior: smooth; /* Forces the browser to glide to the section */
+}
+
+/***** GLOBAL TYPOGRAPHY DEFAULTS *****/
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/***** NAVIGATION BAR *****/
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    padding: 1rem 2rem;
+    
+    /* VISUALS: FROSTED GLASS EFFECT */
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Safari support */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #007bff;
+}
+
+/***** HERO SECTION LAYOUTS *****/
+#hero {
+    height: 100vh;           /* Take up 100% of the viewport height */
+    width: 100%;
+    
+    display: flex;           /* Activate Flexbox */
+    justify-content: center; /* Center horizontally */
+    align-items: center;     /* Center vertically */
+    
+    background-color: #f8f9fa; /* Light grey background */
+    text-align: center;      /* Centers the text inside the div */
+}
+
+/* HERO STYLING */
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: #666;
+}
+
+.highlight {
+    color: #007bff; /* Blue accent color */
+}
+
+/***** HAMBURGER MENU STYLES (Hidden on Desktop) *****/
+.hamburger {
+    display: none; /* Hidden by default */
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 6px auto;
+    background-color: #333;
+    transition: all 0.3s ease-in-out; /* Smooth transition for X animation */
+}
+
+/***** MOBILE RESPONSIVENESS *****/
+@media (max-width: 768px) {
+    /* Show the Hamburger */
+    .hamburger {
+        display: block;
+    }
+
+    /* Hide the Hamburger on the Drawer itself if desired, 
+       but usually we leave it in the Navbar to toggle 'close' */
+
+    /* Transform the Links into a Side Drawer */
+    .nav-links {
+        position: fixed;
+        left: 100%; /* Push it completely off-screen to the right */
+        top: 70px; /* Below the navbar (adjust if navbar height changes) */
+        
+        flex-direction: column; /* Stack links vertically */
+        background-color: white;
+        width: 100%; /* Full width or partial (e.g., 50%) */
+        text-align: center;
+        transition: 0.3s; /* The Slide Effect */
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        
+        /* Optional: Add padding for aesthetics */
+        padding: 4rem 0;
+    }
+
+    /* The "Active" Class (JS adds this) */
+    .nav-links.active {
+        left: 0; /* Bring it back on screen */
+    }
+
+    .nav-links li {
+        margin: 2.5rem 0; /* Space out the vertical links */
+    }
+
+    /* 5. HAMBURGER ANIMATION (The "X") */
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0; /* Hide middle bar */
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg); /* Move down and rotate */
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg); /* Move up and rotate */
+    }
+}
+
+/***** PROJECTS SECTION LAYOUT *****/
+#projects {
+    padding: 5rem 2rem; /* Top/Bottom padding for breathing room */
+    max-width: 1200px;  /* Prevents grid from getting too wide on huge screens */
+    margin: 0 auto;     /* Centers the section container */
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #333;
+}
+
+/* THE GRID ENGINE */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Fits as many 300px columns as possible */
+    gap: 2rem; /* 32px space between cards */
+}
+
+/* CARD COMPONENT */
+.project-card {
+    background: white;
+    border-radius: 10px; /* Rounded corners */
+    overflow: hidden;    /* Ensures image doesn't poke out of rounded corners */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Soft shadow */
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px); /* Moves up slightly on hover */
+}
+
+/* CARD IMAGE PLACEHOLDER */
+.card-image {
+    height: 200px;
+    background-color: #ddd; /* Grey placeholder */
+    width: 100%;
+}
+
+/* CARD CONTENT */
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.card-content p {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+/* BUTTON COMPONENT */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+/***** CONTACT SECTION *****/
+#contact {
+    padding: 5rem 2rem;
+    background-color: #f8f9fa; /* Light grey background to separate from white Projects */
+}
+
+.contact-container {
+    max-width: 600px; /* Limits width for readability (Option A) */
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact-intro {
+    color: #667;
+    margin-bottom: 2rem;
+}
+
+/* FORM STYLING */
+.contact-form {
+    text-align: left; /* Aligns labels and inputs to the left */
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: inherit; /* Ensures textarea uses same font as body */
+    transition: border-color 0.3s ease;
+}
+
+/* UX: Focus State (When user clicks inside) */
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #007bff; /* Highlights blue */
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1); /* Subtle glow */
+}
+
+.submit-btn {
+    width: 100%; /* Full width button for mobile friendliness */
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+}
+
+/***** FOOTER *****/
+footer {
+    background-color: #333;
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.social-links {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.social-links a {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: white;
+}
+
+/* ================================================
+   PROJECT DETAIL PAGES
+   ================================================ */
+
+/* PROJECT HERO (Dark Header) */
+.project-hero {
+    height: 30vh; /* Shorter than main hero */
+    background-color: #222;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 60px; /* Accounts for fixed navbar */
+}
+
+.hero-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* MAIN WRAPPER */
+.project-wrapper {
+    max-width: 1100px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+/* LAYOUT GRID (Sidebar Pattern) */
+.project-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Text gets 2/3, Sidebar gets 1/3 */
+    gap: 4rem;
+}
+
+/* TYPOGRAPHY */
+article h3 {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+article p {
+    color: #555;
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.feature-list {
+    margin-left: 1.5rem;
+    color: #555;
+}
+
+.feature-list li {
+    margin-bottom: 0.5rem;
+}
+
+/* SIDEBAR STYLING */
+.project-sidebar {
+    background-color: #f8f9fa;
+    padding: 2rem;
+    border-radius: 8px;
+    height: fit-content; /* Stops sidebar from stretching to full height */
+}
+
+.sidebar-block {
+    margin-bottom: 2rem;
+}
+
+.sidebar-block h4 {
+    margin-bottom: 1rem;
+    color: #333;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+/* TECH TAGS */
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tech-tags span {
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* RESPONSIVE STACKING */
+@media (max-width: 768px) {
+    /* Reduce the gap between the Hero and the Main Content */
+    .project-wrapper {
+        margin: 2rem auto;
+    }
+
+    /* Stack the columns and reduce the gap between them */
+    .project-layout {
+        grid-template-columns: 1fr; /* Stack vertically */
+        gap: 2rem;
+    }
+    
+    /* Handle Sidebar positioning */
+    .project-sidebar {
+        order: -1; /* Moves sidebar ABOVE text */
+        margin-top: 0; /* Resets any desktop margins */
+        
+        /* Optional: Make sidebar slightly distinct on mobile */
+        border-bottom: 2px solid #e9ecef;
+        background-color: transparent; /* Remove grey box look on mobile if preferred */
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+/* ================================================
+   SCROLL ANIMATIONS
+   ================================================ */
+
+/***** FADE UP / LIFT *****/
+.hidden {
+    opacity: 0;
+    transform: translateY(15px); /* Small distance prevents jarring movement */
+    
+    /* Linear transition; quick and responsive timing */
+    transition: opacity 0.3s linear, transform 0.3s linear;
+    
+    /* PERFORMANCE OPTIMIZATION: 
+       Tells the browser to put this element on a separate GPU layer 
+       to prevent page repaints. Crucial for smooth playback on VMs/Mobile. */
+    will-change: opacity, transform;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0); /* Lifts to natural position */
+}
+
+/* Prefers Reduced Motion
+   Accessibility Best Practice: If user has disabled animations in Windows/Mac settings, 
+   we respect that and show everything instantly. */
+/*@media(prefers-reduced-motion) {
+    .hidden {
+        transition: none;
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+    }
+}*/

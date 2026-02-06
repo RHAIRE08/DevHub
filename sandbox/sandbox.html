@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu Sandbox</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background: #f0f0f0; overflow-x: hidden; }
+
+        /* --- NAVBAR --- */
+        nav {
+            background: #333; color: white; padding: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            position: relative; z-index: 1000;
+        }
+
+        /* --- TRIGGER BUTTON --- */
+        .menu-btn {
+            background: none; border: 2px solid white; color: white;
+            padding: 5px 10px; cursor: pointer; font-size: 1.2rem;
+            border-radius: 4px;
+        }
+
+        /* --- THE MENU CONTAINER (Generic Base Styles) --- */
+        .mobile-menu {
+            background-color: #007bff;
+            color: white;
+            list-style: none;
+            margin: 0;
+            padding: 40px;
+            
+            /* Positioning logic varies by mode, but defaults help */
+            position: fixed; 
+            z-index: 999;
+        }
+        .mobile-menu li { margin-bottom: 20px; font-size: 1.5rem; }
+
+        /* =========================================
+           OPTION A: THE TOGGLE (Instant)
+           Uses display: none. NO ANIMATION POSSIBLE.
+           ========================================= */
+        body.mode-a .mobile-menu {
+            display: none; /* Hidden */
+            
+            /* Position: Dropdown style */
+            top: 60px; left: 0; width: 100%;
+        }
+        
+        /* State: Open */
+        body.mode-a .mobile-menu.open {
+            display: block; /* Visible (Snaps instantly) */
+        }
+
+        /* =========================================
+           OPTION B: SIDE DRAWER (Slide In)
+           Uses Transform. Smooth Animation.
+           ========================================= */
+        body.mode-b .mobile-menu {
+            display: block;
+            top: 0; right: 0; 
+            width: 250px; height: 100vh;
+            
+            /* Hidden State: Pushed off screen to the right */
+            transform: translateX(100%); 
+            transition: transform 0.3s ease-in-out;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+        }
+
+        /* State: Open */
+        body.mode-b .mobile-menu.open {
+            transform: translateX(0); /* Slides to 0 */
+        }
+
+        /* =========================================
+           OPTION C: FULLSCREEN FADE
+           Uses Opacity. Smooth Animation.
+           ========================================= */
+        body.mode-c .mobile-menu {
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            top: 0; left: 0; 
+            width: 100%; height: 100vh;
+            
+            /* Hidden State: Invisible */
+            opacity: 0;
+            pointer-events: none; /* Mouse clicks pass through it */
+            transition: opacity 0.4s ease;
+        }
+
+        /* State: Open */
+        body.mode-c .mobile-menu.open {
+            opacity: 1;
+            pointer-events: all; /* Re-enable mouse clicks */
+        }
+
+        /* --- CONTROLS --- */
+        .controls {
+            position: fixed; bottom: 20px; left: 20px;
+            background: white; padding: 20px; border: 1px solid #ccc;
+            z-index: 2000; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="mode-a">
+
+    <nav>
+        <div><strong>Portfolio</strong></div>
+        <!-- The Trigger -->
+        <button class="menu-btn" onclick="toggleMenu()">☰ MENU</button>
+    </nav>
+
+    <!-- The Menu List -->
+    <ul class="mobile-menu" id="menu">
+        <li>Home</li>
+        <li>Projects</li>
+        <li>Contact</li>
+        <li><button onclick="toggleMenu()" style="color:black">Close X</button></li>
+    </ul>
+
+    <div style="padding: 20px;">
+        <h1>Current Mode: <span id="mode-label">Option A</span></h1>
+        <p>1. Select a mode below.<br>2. Click the "MENU" button top-right.</p>
+    </div>
+
+    <!-- Mode Switcher -->
+    <div class="controls">
+        <strong>Select Behavior:</strong><br><br>
+        <label>
+            <input type="radio" name="mode" value="mode-a" checked onclick="setMode('mode-a', 'Option A: Instant Toggle')"> 
+            Option A: Instant Toggle
+        </label><br>
+        <label>
+            <input type="radio" name="mode" value="mode-b" onclick="setMode('mode-b', 'Option B: Side Drawer')"> 
+            Option B: Side Drawer
+        </label><br>
+        <label>
+            <input type="radio" name="mode" value="mode-c" onclick="setMode('mode-c', 'Option C: Fullscreen Fade')"> 
+            Option C: Fullscreen Fade
+        </label>
+    </div>
+
+    <script>
+        const menu = document.getElementById('menu');
+        const body = document.body;
+        const label = document.getElementById('mode-label');
+
+        function toggleMenu() {
+            // This is the only JS line needed for the feature:
+            menu.classList.toggle('open');
+        }
+
+        function setMode(modeClass, text) {
+            // Reset
+            body.className = '';
+            menu.classList.remove('open'); // Close menu when switching
+            
+            // Set new mode
+            body.classList.add(modeClass);
+            label.textContent = text;
+        }
+    </script>
+</body>
+</html>
